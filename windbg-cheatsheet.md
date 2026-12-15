@@ -6,47 +6,47 @@ _Command letters are written in bold to make them easy to remember._
 
 ## Basic commands:
 
-#### Reload symbols:
+Reload symbols:
 
 ```
 .reload
 .reload /f
 ```
-#### Stop the running process with **q**uit:
+Stop the running process with **q**uit:
 
 ```
 q
 ```
-#### Restart the running program:
+Restart the running program:
 ```
 .restart
 ```
-#### Make the execution **g**o:
+Make the execution **g**o:
 ```
 g
 ```
 
 ## Breakpoint commands:
 
-#### Set **b**reak**p**oint at the program entry (this will most likely call a library function instead of `main()` itself):
+Set **b**reak**p**oint at the program entry (this will most likely call a library function instead of `main()` itself):
 ```
 bp $exentry
 ```
-#### Set **b**reak**p**oint at a specific function entry:
+Set **b**reak**p**oint at a specific function entry:
 ```
 bp Fibber!main
 ```
-#### Show defined breakpoints with **b**reak**p**oint **l**ist:
+Show defined breakpoints with **b**reak**p**oint **l**ist:
 ```
 bl
 ```
-#### Remove breakpoints with **b**reak**p**oint **c**lear:
+Remove breakpoints with **b**reak**p**oint **c**lear:
 ```
 bc <breakpoint number given by bl>
 
 bc 2
 ```
-#### Setting **b**reak on **a**ccess:
+Setting **b**reak on **a**ccess:
 ```
 ba <access type> <data size> <address>
 
@@ -61,7 +61,7 @@ Hardware break on **e**xecute:
 ba e 1 0000000140001050
 ```
 
-#### Enable and Disable breakpoint with **b**reak**p**oint **e**nable and **d**isable:
+Enable and Disable breakpoint with **b**reak**p**oint **e**nable and **d**isable:
 ```
 be <breakpoint number given by bl>
 bd <breakpoint number given by bl>
@@ -69,18 +69,18 @@ bd <breakpoint number given by bl>
 
 ## View and modify registers:
 
-#### View **r**egisters:
+View **r**egisters:
 ```
 r rax, rsp, bl, r11d
 ```
-#### Modify **r**egisters:
+Modify **r**egisters:
 ```
 r rax = 0xbeef, rbx = 0xdeadfacebeefd00d, bl = 0x0f
 ```
 
 ## View memory:
 
-#### View a specific point in memory with **d**isplay family of commands:
+View a specific point in memory with **d**isplay family of commands:
 
 | Command | Display |
 |---------|---------|
@@ -103,7 +103,7 @@ db <address> L<number>
 
 db rsp L6
 ```
-#### Modify memory with **e**dit:
+Modify memory with **e**dit:
 
 | Command | Display |
 |---------|---------|
@@ -125,13 +125,13 @@ db rsp L6
 ```
 
 ## Stack commands:
-#### Get stac**k** backtrace:
+Get stac**k** backtrace:
 ```
 k
 ```
 
 ## Stepping into, over, and out:
-#### Take a single ste**p** over the call instructions, similar to `ni` in GDB:
+Take a single ste**p** over the call instructions, similar to `ni` in GDB:
 ```
 p
 
@@ -140,7 +140,7 @@ p 5
 
 pa <address or symbol to step to>
 ```
-#### Step into or **t**race into the instructions, similar to `si` in GDB:
+Step into or **t**race into the instructions, similar to `si` in GDB:
 ```
 t
 
@@ -149,7 +149,7 @@ t 5
 
 ta <address or symbol to trace into>
 ```
-#### Step out or **g**o **u**p the function, similar to `fini` in GDB:
+Step out or **g**o **u**p the function, similar to `fini` in GDB:
 ```
 gu
 ```

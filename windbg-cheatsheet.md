@@ -36,11 +36,11 @@ Set **b**reak**p**oint at a specific function entry:
 ```
 bp Fibber!main
 ```
-Show defined breakpoints with **b**reak**p**oint **l**ist:
+Show defined breakpoints with **b**reak**point **l**ist:
 ```
 bl
 ```
-Remove breakpoints with **b**reak**p**oint **c**lear:
+Remove breakpoints with **b**reakpoint **c**lear:
 ```
 bc <breakpoint number given by bl>
 
@@ -60,11 +60,30 @@ Hardware break on **e**xecute:
 ```
 ba e 1 0000000140001050
 ```
+If future symbol is known, set a **b**reak **u**ndefined:
+```
+bu KmdfHelloWorld!DriverEntry
+```
 
-Enable and Disable breakpoint with **b**reak**p**oint **e**nable and **d**isable:
+Enable and Disable breakpoint with **b**reakpoint **e**nable and **d**isable:
 ```
 be <breakpoint number given by bl>
 bd <breakpoint number given by bl>
+```
+
+## Set Exception family of commands:
+Used to break when a particular event occurs. Break on module load with **s**et e**x**ception **l**oa**d** or ignore with **s**et e**x**ception **i**gnore:
+```
+sxe ld
+sxi
+```
+`sxe` commands takes option parameters e.g. print information about the last event that occured:
+```
+sxe -c ".lastevent" ld
+```
+Don't stop execution, just notify us:
+```
+sxe -c "lastevent ; g" ld
 ```
 
 ## View and modify registers:
@@ -102,6 +121,21 @@ View a specific point in memory with **d**isplay family of commands:
 db <address> L<number>
 
 db rsp L6
+```
+View local variables with **d**isplay **v**ariable:
+```
+dv 
+```
+View structure with **d**isplay **t**ype:
+```
+dt <structure type>
+dt nt!_EPROCESS
+
+dt -r<recursive depth> <structure type> 
+dt -r2 nt!_EPROCESS
+
+dt <structure type> <address>
+dt nt!_EPROCESS ffffb38b26516340
 ```
 Modify memory with **e**dit:
 
@@ -149,7 +183,60 @@ t 5
 
 ta <address or symbol to trace into>
 ```
+
 Step out or **g**o **u**p the function, similar to `fini` in GDB:
 ```
 gu
 ```
+
+## List modules:
+View loaded modules with **l**ist **m**odules:
+```
+lm
+
+// userspace only
+lm u
+
+// kernel space only
+lm k
+
+// filesystem path
+lm f
+
+// combine the above and **s**ort alphabetically
+lm ksmf
+
+// verbose output
+lm ksmv
+
+// list module an address belongs to
+lm a address
+```
+
+## Load and unload plugins:
+```
+!load <full_path_to_plugin_module>
+!unload <full_path_to_plugin_module>
+```
+
+# Kernel only commands
+## Change process context
+
+Display current process:
+```
+!process -1 [flags]
+!process -1 0
+```
+List all processes:
+```
+!process 0 [flags] [exe name]
+```
+Search for the process context based on PID:
+```
+!process [PID] [flags]
+```
+Change process context to target executable:
+```
+.process /i /r /p ["PROCESS" address from !process output]
+```
+
